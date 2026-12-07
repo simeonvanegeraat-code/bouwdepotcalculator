@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-11-30",
+  "bijgewerkt": "2026-12-07",
   "bronnen": {
     "https://www.abnamro.nl/nl/prive/hypotheken/hypotheek-afsluiten/bouwdepot/voorwaarden-bouwdepot.html": {
       "hash": "f1d137ff53f20e59",
@@ -63,12 +63,12 @@
       ]
     },
     "https://www.munthypotheken.nl/veelgestelde-vragen/bouwdepot/tips-voor-uw-bouwdepot/": {
-      "hash": "bcd39e8366680295",
+      "hash": "f7b715be5cb50af4",
       "aantal": 4,
       "zinnen": [
-        "Controlecode Vind een adviseur bij u in de buurt Uw postcode Zoek Veelgestelde vragen Bekijk Actuele rentetarieven Bekijk Hypotheekberekening in 30 seconden Bekijk Mijn situatie Ik wil een MUNT Hypotheek Ik wil mijn hypotheek oversluiten Ik heb een MUNT Hypotheek Ik ben adviseur Hypotheken & Rente Veelgestelde vragen Rente Hypotheekvormen Wat kan ik lenen?",
         "De afdeling bouwdepots is van maandag tot en met vrijdag van 8.30 uur tot 17.30 uur bereikbaar op telefoonnummer 033-4546499 of via e-mailadres MuntBouwdepot@stater.nl .",
         "Uitbetaling bouwdepot Als het saldo van uw bouwdepot onder €1.000,00 komt, maken wij het restant naar u over.",
+        "Vind een adviseur bij u in de buurt Uw postcode Zoek Veelgestelde vragen Bekijk Actuele rentetarieven Bekijk Hypotheekberekening in 30 seconden Bekijk Mijn situatie Ik wil een MUNT Hypotheek Ik wil mijn hypotheek oversluiten Ik heb een MUNT Hypotheek Ik ben adviseur Hypotheken & Rente Veelgestelde vragen Rente Hypotheekvormen Wat kan ik lenen?",
         "Voorschot Wij kunnen uit uw bouwdepot maximaal €2.500,00 als voorschot aan u uitbetalen."
       ]
     },
@@ -104,10 +104,9 @@
       ]
     },
     "https://www.nn.nl/Particulier/Hypotheken/Je-hypotheek/Bouwdepot/Nieuwbouwdepot-en-verbouwdepot.htm": {
-      "hash": "8da6fc577486b298",
-      "aantal": 2,
+      "hash": "f115459d66d69f22",
+      "aantal": 1,
       "zinnen": [
-        "De vergoeding over het geld in je depot is 1% lager dan de rente die je gemiddeld over je hypotheek betaalt.",
         "De verrekende rentevergoeding zie je ná afschrijving van je maandbedrag in mijn.nn onder &#x27;Specificatie van je termijnbedrag&#x27;."
       ]
     },
@@ -252,11 +251,11 @@
       ]
     },
     "https://www.centraalbeheer.nl/hypotheek/klant/bouwdepot": {
-      "hash": "f7516cab8f740158",
+      "hash": "e3e82124b2373d2b",
       "aantal": 11,
       "zinnen": [
         "'&q=' : '#q=') + document.getElementsByClassName('js-site-header__search__input')[0].value; return false;\" cb-search=\"\" data-click-event-level=\"zoeken\"> Home Hypotheek Klant Mijn bouwdepot Mijn bouwdepot Regel het hier Met je bouwdepot betaal je de (ver)bouw of verduurzaming van jouw huis.",
-        "(055) 579 8100 Tot 18.00 uur 3 tips voor een snelle betaling Wil je een factuur of kassabon uit je bouwdepot betalen?",
+        "(055) 579 8100 Vanaf morgen weer van 8.00 uur tot 18.00 uur 3 tips voor een snelle betaling Wil je een factuur of kassabon uit je bouwdepot betalen?",
         "3 dingen die je moet weten over je bouwdepot: Het bouwdepot is bedoeld voor alles dat aan jouw huis vastzit.",
         "Als je alles volgens de spelregels instuurt, betalen wij binnen 6 werkdagen.",
         "Binnen je bouwdepot heb je 1 of meer rubrieken .",
