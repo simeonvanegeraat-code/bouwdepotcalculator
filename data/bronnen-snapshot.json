@@ -1,8 +1,8 @@
 {
-  "bijgewerkt": "2026-12-07",
+  "bijgewerkt": "2026-12-15",
   "bronnen": {
     "https://www.abnamro.nl/nl/prive/hypotheken/hypotheek-afsluiten/bouwdepot/voorwaarden-bouwdepot.html": {
-      "hash": "f1d137ff53f20e59",
+      "hash": "e3372e14281f3073",
       "aantal": 20,
       "zinnen": [
         "Bekijk de actie Bankrekening openen Inclusief betaalpas en online bankieren voor € 4,30 per maand.",
@@ -23,7 +23,7 @@
         "Rentevergoeding duurt 18 maanden.",
         "Rentevergoeding duurt maximaal 30 maanden.",
         "Verlengen of beëindigen kan via &#39;Mijn Hypotheek&#39; in Internet Bankieren of met het formulier &#39;verlengen/beëindigen bouwdepot&#39; (PDF, 129 KB) Wil je je bouwdepot verlengen en maak je gebruik van renteaftrek (de tweejaarsregeling)?",
-        "Via Internet Bankieren: Meestal binnen 5 werkdagen Via declaratieformulier: Meestal binnen 10 werkdagen Declaratieformulier voor een verbouwing of nieuwbouw Algemene vragen Wat is de looptijd en hoe verleng ik deze?",
+        "Via Internet Bankieren: Meestal binnen 5 werkdagen Via declaratieformulier: Meestal binnen 10 werkdagen Algemene vragen Wat is de looptijd en hoe verleng ik deze?",
         "Volg de status van je declaraties in &#39;Mijn Hypotheek&#39; via Internet Bankieren."
       ]
     },
@@ -81,25 +81,26 @@
       ]
     },
     "https://www.florius.nl/hypotheek/bouwdepot-beheren": {
-      "hash": "71f55415db834d3a",
-      "aantal": 17,
+      "hash": "b67d04dcee31d403",
+      "aantal": 18,
       "zinnen": [
         "Als er geen geld meer op je bouwdepot staat, sluiten we de rekening Is de verbouwing of de nieuwbouw klaar en zit er nog minder dan 7.500 euro in je bouwdepot?",
         "Bij een bouwdepot voor nieuwbouw is dit na 30 maanden.",
         "Bij verbouw van een bestaande woning kun je maximaal 36 maanden gebruikmaken van een bouwdepot.",
-        "Binnen 2 werkdagen beoordelen we jouw factuur en bij akkoord wordt deze direct uitbetaald.",
         "Blijft er meer dan 7.500 euro in het bouwdepot over?",
         "Bouwdepot in het kort Speciaal voor verbouw en nieuwbouw Betalingen regelen via de app Altijd inzicht in je bouwdepot met mijnFlorius Stappenplan bouwdepot Jouw bouwdepot aanvragen in 5 stappen Maak een afspraak met een hypotheekadviseur Met jouw hypotheekadviseur spreek je af welk bedrag je wil lenen voor de verbouwing of nieuwbouw van je huis.",
-        "Dan kan je de looptijd eenmalig met 12 maanden verlengen.",
         "Dan kun je maximaal 48 maanden gebruikmaken van een bouwdepot.",
-        "Declaraties die wij per post of per e-mail ontvangen beoordelen wij binnen 4 werkdagen na ontvangst.",
+        "De nota/factuur is niet ouder dan 6 maanden dan de datum wanneer u het renteaanbod kreeg.",
+        "Dit doe je door contact met ons op te nemen via 033 - 752 50 00 of door het formulier ‘Bouwdepot verlengen of stopzetten’ in te vullen.",
+        "Heb je geen deel van je bouwdepot gereserveerd voor energiebesparing en staat er minder dan €7.500 in het bouwdepot?",
         "Heb je in december 2026 een actief bouwdepot?",
-        "Je ontvangt dan wél rentevergoeding over de eerste 6 maanden.",
-        "Kosten die je kan declareren vanuit het bouwdepot moeten voldoen aan 2 eisen: 1.",
+        "Hiervoor gelden verschillende regels voor verbouw en nieuwbouw: Verbouw: je kunt het bouwdepot eenmalig verlengen met 6 maanden.",
+        "Je ontvangt alleen rentevergoeding over de eerste 6 maanden van deze verlengingsperiode.",
         "Let op : bij een bouwdepot voor een verbouwing van een bestaande woning betalen we na 18 maanden geen rentevergoeding meer over het bedrag in het bouwdepot.",
-        "Let op dat de ingediende factuur niet ouder is dan 6 maanden.",
+        "Na goedkeuring wordt het bedrag meestal overgemaakt binnen 2 werkdagen.",
+        "Nieuwbouw: je kunt het bouwdepot eenmalig verlengen met 12 maanden.",
         "Of vraag je vóór 14 december 2026 een bouwdepot aan?",
-        "Veelgestelde vragen Wat anderen wilden weten over hun bouwdepot Je kunt jouw bouwdepot eenmalig met 6 maanden verlengen.",
+        "Staat er meer dan € 15.000 in je bouwdepot?",
         "Vraag dan ons declaratieformulier op via 033 - 752 50 00."
       ]
     },
@@ -209,10 +210,11 @@
       ]
     },
     "https://www.asnbank.nl/hypotheek/mijn-asn-hypotheek/bouwdepot.html": {
-      "hash": "b6fda4825f05de0d",
+      "hash": "6ab9761954ae6a39",
       "aantal": 15,
       "zinnen": [
         "Aanvragen bouwdepotdeclaratie ASN Hypotheek (pdf) 198,71 KB Voorwaarden declaraties bouwdepot Betaal je er energiebesparende, klimaatadaptieve of natuurinclusieve voorzieningen van?",
+        "Bekijk de actie Sparen Sparen ASN Sparen ASN Jeugdsparen ASN Depositosparen Spaarrente Welke spaarrekening past bij jou Tot 3,3% spaarrente op jaarbasis Open ASN Sparen en krijg 3 maanden 2% bonusrente op jaarbasis bovenop de gewone rente.",
         "Bij een verbouwing en verduurzaming mag je de eerste 6 maanden de betaalde rente en kosten aftrekken in box 1 zonder deze te verrekenen met de rente die je hebt gekregen.",
         "Bij nieuwbouw mag je alleen het verschil tussen de betaalde rente en kosten en de ontvangen rente aftrekken in box 1.",
         "Dit kan bij zowel (ver)bouw als een verduurzaming tot 2 jaar na het openen van het bouwdepot.",
@@ -225,7 +227,6 @@
         "Klik hier voor het overzicht van de vergoedingen van het bouwdepot: Overzicht vergoedingen bouwdepot (pdf) 59,04 KB Energiebesparende maatregelen declareren Heb je een leningdeel speciaal voor het verduurzamen van je huis?",
         "Na een half jaar trek je in box 1 de ontvangen rente af van de betaalde rente.",
         "Onder voorwaarden is het bouwdepot daarna nog met 1 jaar te verlengen.",
-        "Open je ASN Bankrekening Sparen Sparen ASN Sparen ASN Jeugdsparen ASN Depositosparen Spaarrente Welke spaarrekening past bij jou Tot 3,3% spaarrente op jaarbasis Open ASN Sparen en krijg 3 maanden 2% bonusrente op jaarbasis bovenop de gewone rente.",
         "Sinds 1 januari 2013 heb je alleen recht op renteaftrek als je bouwdepot aan een lineaire of annuïteitenhypotheek is gekoppeld die je in 30 jaar volledig aflost."
       ]
     },
@@ -251,11 +252,11 @@
       ]
     },
     "https://www.centraalbeheer.nl/hypotheek/klant/bouwdepot": {
-      "hash": "e3e82124b2373d2b",
+      "hash": "a54938451d67f381",
       "aantal": 11,
       "zinnen": [
         "'&q=' : '#q=') + document.getElementsByClassName('js-site-header__search__input')[0].value; return false;\" cb-search=\"\" data-click-event-level=\"zoeken\"> Home Hypotheek Klant Mijn bouwdepot Mijn bouwdepot Regel het hier Met je bouwdepot betaal je de (ver)bouw of verduurzaming van jouw huis.",
-        "(055) 579 8100 Vanaf morgen weer van 8.00 uur tot 18.00 uur 3 tips voor een snelle betaling Wil je een factuur of kassabon uit je bouwdepot betalen?",
+        "(055) 579 8100 Van 8.00 uur tot 18.00 uur 3 tips voor een snelle betaling Wil je een factuur of kassabon uit je bouwdepot betalen?",
         "3 dingen die je moet weten over je bouwdepot: Het bouwdepot is bedoeld voor alles dat aan jouw huis vastzit.",
         "Als je alles volgens de spelregels instuurt, betalen wij binnen 6 werkdagen.",
         "Binnen je bouwdepot heb je 1 of meer rubrieken .",
