@@ -1,294 +1,295 @@
-# Verbeterplan BouwdepotCalculator.nl
+# Verbeterplan BouwdepotCalculator.nl — op weg naar AdSense-goedkeuring
 
-**Datum:** 11 oktober 2026, stand bijgewerkt op 21 oktober 2026
-**Status:** goedgekeurd door de eigenaar op 11 oktober 2026
-**Basis:** audit van de site, concurrentie-onderzoek, wijzigingsgeschiedenis van de bankdata en Search Console (9 juli t/m 8 oktober 2026)
+**Datum:** 8 november 2026, bijgewerkt op 18 december 2026
+**Status:** voorstel, nog niet goedgekeurd door de eigenaar
+**Doel van dit document:** één plan met een enkel doel — de site zo ver krijgen dat een AdSense-beoordelaar hem niet opnieuw afwijst met "content van weinig waarde", zonder de onafhankelijkheid en de rekenkwaliteit op te geven.
+**Vervangt:** de vorige versie van dit bestand (11 oktober, bijgewerkt 21 oktober), een groeiplan met AdSense als fase 7. Die versie staat in de git-geschiedenis. Werk daaruit dat niet over AdSense gaat is overgenomen in sectie 10 en niet geschrapt.
 
-Dit plan vervangt de volgorde in `ROADMAP.md` niet vanzelf. Die roadmap ging over de herbouw; dit plan gaat over wat daarna komt. Keurt de eigenaar dit plan goed, dan hoort de roadmap ernaar te verwijzen of te worden bijgewerkt, zodat er geen twee plannen naast elkaar bestaan.
+**Geen belofte.** Google licht "weinig waarde" niet toe, noemt geen minimum aantal pagina's en geen minimum aan bezoekers. Niemand kan goedkeuring garanderen, dit plan ook niet. Wat het wel doet: het enige signaal wegnemen dat op deze site meetbaar en aantoonbaar zwak is.
 
-**De volgorde ligt niet vast.** De fasen hieronder zijn een voorkeursvolgorde, geen afspraak. De eigenaar kiest per keer wat er gebouwd wordt, ook als dat buiten de volgorde of buiten het plan valt; dat is tot nu toe ook zo gegaan. Wat wel vaststaat: na elk stuk werk wordt de tabel hieronder bijgewerkt, zodat dit document blijft kloppen met de site. Werk dat niet in een fase past, komt onder "Buiten de fasen gebouwd".
+---
 
-## Stand op 21 oktober 2026
+## 1. Wat we zeker weten
 
-| Fase | Stand | Wat er nog ligt |
+| Gegeven | Stand | Bron |
 |---|---|---|
-| 0. Meten en beschermen | Grotendeels klaar | De positie van de homepage op "bouwdepot berekenen" volgen tot 25 oktober (0.3) en de vier pagina's "gevonden, niet geïndexeerd" opzoeken (0.5). Beide bij de eigenaar |
-| 1. "Bouwdepot berekenen" winnen | Klaar | Niets. 1.2 is vervallen: de homepage blijft zoals hij is; het voorstel blijft het noodplan als de positie zakt |
-| 2. Nieuwbouw naar de eerste pagina | Gebouwd, nog niet live | 2.1 is live. 2.2 en 2.3 zijn gebouwd op `redesign/nieuwbouw-voorbeeld` (21 en 22 oktober): een doorgerekend voorbeeld op nieuwbouw.html, ook zichtbaar op het startscherm; een antwoord met bedragen bovenaan bouwrente en dubbele lasten; op dubbele lasten de drie voorbeelden naast elkaar. Daarna de positie volgen. 2.4 is door de eigenaar afgewezen |
-| 3. "Hoeveel bouwdepot kan ik krijgen" | Live (op productie gezien op 21 oktober) | Open: 3.3, en de positie volgen. In Search Console de URL-inspectie doen en indexering aanvragen: het adres was tot kort geleden een doorverwijzing |
-| 4. Vertrouwen | Deels | 4.3 gedaan. 4.4 gebouwd, nog niet live: de voettekst komt nu uit `data/navigatie.json`, overal gelijk en met de gebruiksvoorwaarden. De privacypagina noemt nu ook wat er in een gekopieerde link staat. Open: "Over ons" (4.1) en de juridische vraag over naam en adres (4.2) |
-| 5. Bankdata beheersbaar houden | Deels | Alle dertien aanbieders zijn op 14–17 oktober met de hand bij de bron gecontroleerd. 5.4 (aanbiederpagina's niet uitbreiden) is niet gevolgd: er kwamen vijf pagina's bij. Zie stap 3 hieronder |
-| 6. Kwaliteit | Deels | 6.4 gebouwd: `favicon.ico`. Gevonden en hersteld: op een telefoon verborg de compacte maandtabel de uitkomstkolom op renteverlies, hypotheekrenteaftrek, dubbele lasten en bouwrente. Open: 6.1, 6.2, 6.3, 6.5 |
-| 7. AdSense | Wacht | 7.2 gecontroleerd: de dialoog opent voor een Nederlandse bezoeker, maar de eerste laag heeft geen weigerknop. Door de eigenaar geparkeerd op 22 oktober; zie stap 4 hieronder |
+| AdSense-status | Afgewezen, laatst bekende afwijzing 10 september 2026, reden "Content van weinig waarde". Er zijn er minstens twee geweest | vorige versie van dit document, sectie 1 |
+| Uitgever-ID | `ca-pub-9252617114074571`, geautoriseerd in `ads.txt` | live gecontroleerd 8 november 2026 |
+| Zoekverkeer | 949 klikken in drie maanden, ongeveer tien per dag, geen stijgende of dalende lijn | Search Console 9 juli t/m 8 oktober 2026 |
+| Indexering | 32 geïndexeerd, 14 niet: 6 omleidingen, 4 alternatief met canonical, 4 gevonden maar niet geïndexeerd | Search Console, afgelezen 11 oktober 2026 |
+| Eigen bezoekstatistieken | Geen. Vercel Web Analytics is betaald en staat uit | besluit 11 oktober 2026 |
 
-## Volgorde na de AdSense-analyse van 21 oktober 2026
+**Verouderd.** De Search Console-cijfers zijn van 8 oktober en dus een maand oud. Ze zeggen niets over wat de nieuwe homepage sinds 9 oktober doet. Een verse export is het eerste werk in fase A.
 
-De vraag was of er pagina's, tools of vormgeving bij moeten na twee afwijzingen met "content van weinig waarde". Het antwoord: geen nieuwe pagina's en geen nieuwe tool. Twee dingen ontbreken op bestaande pagina's:
+**Wat we niet weten en niet moeten verzinnen:** of er na 10 september nog een afwijzing is geweest, of er een wachttermijn loopt, welke pagina's de beoordelaar heeft bekeken, en wat Google intern onder "weinig waarde" verstaat.
 
-- De nieuwbouwpagina's hebben geen doorgerekend voorbeeld dat je ziet zonder iets in te vullen, terwijl 447 van de 2.469 nieuwbouwvertoningen erom vragen.
-- 14 van de 32 pagina's (dertien aanbieders en de vergelijking) bestaan voor tweederde of meer uit tekst die elders op de site ook staat. Gemeten met reeksen van vijf woorden: 17–37% eigen tekst.
+## 2. Wat al in orde is
 
-Deze volgorde vervangt geen fase hierboven, maar zegt welke onderdelen eerst gaan.
+Gecontroleerd op 8 november 2026 op de live site en in de broncode. Dit hoeft niet opnieuw; het kost alleen tijd en levert geen punten op.
 
-| Stap | Wat | Fase | Stand |
+| Onderdeel | Stand | Hoe gecontroleerd |
+|---|---|---|
+| Verplichte pagina's | Privacy, cookies, gebruiksvoorwaarden, over ons, contact. Met naam, plaats en e-mailadres | tekst van alle 33 pagina's doorgelezen |
+| Kloppen die met de site? | Ja. Elke vorm van lokale opslag staat erin, met bewaartermijn; geen statistieken genoemd die niet bestaan | vergeleken met het `localStorage`-gebruik in `src/` |
+| `ads.txt` | Live op `/ads.txt`, één `DIRECT`-regel, juiste uitgever-ID | `curl`, HTTP 200 |
+| Advertentiecode | Op alle 32 indexeerbare pagina's, niet op de 404 | `grep` over alle HTML |
+| Toestemmingsdialoog | Werkt. `__tcfapi` aanwezig, Funding Choices laadt, dialoog opent voor een Nederlandse bezoeker, leveranciersschakelaars staan standaard uit, weigeren kan via "Opties beheren" en "Keuzes bevestigen" | browser, 1100 px en 375 px |
+| Titels en beschrijvingen | 32 unieke titels, 32 unieke beschrijvingen, geen enkele dubbel | `grep` en `uniq -d` |
+| Canonical | Op elke indexeerbare pagina, naar zichzelf | `grep` over alle HTML |
+| 404 | Eigen pagina, `noindex`, geen advertentiecode. Onbekende adressen geven echt 404 | `curl` op drie niet-bestaande adressen |
+| Sitemap | Dekt precies de 32 indexeerbare pagina's, geen gat en geen dood adres | lijst vergeleken met de bestanden |
+| Interne links | Geen dode link tussen pagina's | elke `href` nagelopen tegen de bestanden |
+| Prototypes en demo's | Niet bereikbaar op productie; staan niet in de Vite-ingangen | `curl`, HTTP 404 |
+| Omleidingen | `http` naar `https` en zonder `www` naar met `www` werken | `curl -I` |
+| Tests | 322 van 322 geslaagd | `npm test` |
+| Consolefouten | Geen op de homepage | browser |
+
+**Eén kleinigheid:** zonder `www` geeft een 307 (tijdelijk) in plaats van een 308. Geen AdSense-punt, wel netter om recht te zetten.
+
+## 3. De diagnose: waar "weinig waarde" vandaan komt
+
+Op 21 oktober is dit al vastgesteld. Op 8 november heb ik het opnieuw en scherper gemeten, met reeksen van vijf woorden, **met kop en voettekst eruit**, zodat het geen meetfout van de navigatie kan zijn.
+
+### 3.1 Het aandeel eigen tekst per pagina
+
+| Groep | Pagina's | Eigen tekst |
+|---|---|---|
+| Aanbiederpagina's | 13 | **17–37%** (ASN 17%, Florius 22%, ABN AMRO 22%, Rabobank 29%, ING 37%) |
+| Voorwaardenvergelijking | 1 | 36% |
+| Declaratiegids | 1 | 45% |
+| Rekenpagina's en uitleg | 17 | **83–92%** |
+
+Veertien van de 32 indexeerbare pagina's — 44% van de site — bestaat voor meer dan de helft uit tekst die ergens anders op de site ook staat. Elke rekenpagina springt naar 83% of hoger. De breuk ligt dus niet bij het sjabloon van de site, maar bij de generator van de aanbieders.
+
+### 3.2 Waar het in de aanbiederpagina's zit
+
+Gemiddeld per aanbiederpagina, gemeten over alle dertien. Dit is de stand **vóór** B.1; wat B.1 heeft opgeleverd staat in sectie 5.
+
+| Sectie | Woorden | Eigen tekst | Oordeel |
 |---|---|---|---|
-| 1 | Doorgerekend voorbeeld op nieuwbouw.html: grafiek, één uitgewerkte maand, maandtabel. Bewaakt door `tests/nieuwbouw-voorbeeld.test.mjs` | 2.2 | Gebouwd, niet live |
-| 2 | Bouwrente en dubbele lasten, voor "bouwrente berekenen" en "voorbeeld berekening dubbele lasten nieuwbouw". Niet hetzelfde patroon als stap 1: deze rekentools tonen bij binnenkomst al een uitkomst, dus een los voorbeeld zou die herhalen. Wel: het antwoord met bedragen bovenaan, de kosten van meefinancieren als bedrag, en de drie voorbeeldknoppen van dubbele lasten doorgerekend in één tabel. Bewaakt door `tests/bouwrente-voorbeeld.test.mjs` en `tests/dubbelelasten-voorbeeld.test.mjs` | 2.3 | Gebouwd, niet live |
-| 3 | Minder sjabloon: in `scripts/build-voorwaarden.mjs` de secties schrappen die op alle dertien aanbiederpagina's gelijk zijn ("Hoe dit zich verhoudt", "Rekenen met deze voorwaarden", "Zelf navragen"); "maand voor maand" vervangen door de tijdlijnrij van die bank. Renteverlies opgaan in bouwdepot berekenen met een 301 en een SEO-plan | 5.4, besluit 14 oktober | Open |
-| 4 | Randvoorwaarden. De eigenaar zet in AdSense de knop "Niet toestemmen" aan en kijkt of je na een keuze die keuze kunt wijzigen. Daarnaast de juridische vraag uit 4.2. Voettekst, favicon en privacyzin zijn gebouwd | 4.2, 4.4, 6.4, 7.2 | Deels. De weigerknop is op 22 oktober door de eigenaar geparkeerd; vóór een nieuwe AdSense-aanvraag oppakken |
-| 5 | Meten, dan pas aanvragen: Search Console-export zes weken na livegang van 1–3. Aanvragen als elke indexeerbare pagina een zoekvraag kan noemen en de nieuwbouwvragen richting pagina 1 bewegen | 7.3, 7.4 | Wacht |
+| Alle gepubliceerde voorwaarden | 331 | 81% | **Houden.** Dit is het eigen onderzoek |
+| Bijzonderheden | 103 | 95% | **Houden.** Per bank echt anders |
+| Waar een declaratie bij X aan moet voldoen | 141 | 65% | **Houden**, maar de inleiding is sjabloon |
+| Bron en controle | 49 | 39% | Houden; korter kan |
+| Kop en inleiding | 56 | 52% en 11% | Inleiding herschrijven per bank |
+| Een depot bij X, maand voor maand | 259 | **23%** | Inkorten tot de tijdlijnrij van die bank |
+| Wat stilstaand geld kost bij X | 127 | **17%** | Vervangen door een bedrag uit de rekenkern |
+| Hoe dit zich verhoudt tot de andere aanbieders | 115 | **6%** | Schrappen; de vergelijking doet dit al |
+| Wat je bij X zelf moet navragen | 89 | **16%** | Terugbrengen tot de vragenlijst zelf |
+| Rekenen met deze voorwaarden | 47 | **0%** | Schrappen; drie linkkaarten die ook elders in de tekst staan |
+| Onafhankelijkheidsverklaring | 50 | **0%** | **Houden.** Dertien keer identiek, maar dit is de verklaring dat wij niet met de genoemde banken samenwerken. Die schrappen om een meetgetal op te poetsen is precies verkeerd |
 
-Bewust niet: een pagina voor "bouwdepot aanvragen" (positie 68; dat is de procedure van de bank), een fiscale rekentool voor het depotjaar (`renteaftrek.js` kent het depot niet; 204 vertoningen), en iets voor declareren of looptijd (samen ruim 200 vertoningen, al gedekt door declaratiegids, depotplanner en tijdlijn).
+Samen 712 van de 1.367 woorden — **52% van de pagina** — in secties met 25% eigen tekst of minder. Dat is wat een beoordelaar ziet als hij drie aanbiederpagina's achter elkaar opent.
 
-### Wat er in fase 1 en 2 live staat
+### 3.3 Wat dit níét is
 
-- **Rekenpagina:** bedragentabel met renteschuif en keuze annuïtair of lineair (1.3); de tekst onder de tool herschreven met vier gezochte vragen (1.4).
-- **Nieuwbouw in stappen (2.1):** startscherm, vijf vragen, dan het overzicht. Meerwerk en meegefinancierde rente zitten in de stappen. Op het overzicht een samenvatting in plaats van het formulier, en "Nog te controleren" voor de depotrente en het termijnschema. Het termijnschema heeft een eigen scherm met percentages over de aanneemsom zonder meerwerk. Invoer blijft 90 dagen op het apparaat en kan als link worden gekopieerd.
-- **Bouwplaats:** een 3D-scene die per stap meegroeit, ook op de telefoon.
+- **Geen tekort aan pagina's.** 32 geïndexeerde pagina's is ruim; Google noemt geen minimum.
+- **Geen gekopieerde tekst van derden.** De bankgegevens zijn samengevat en elke pagina noemt bron en controledatum.
+- **Geen techniekprobleem.** Zie sectie 2.
+- **Geen ontbrekende rechtspagina's.** Die zijn er en ze kloppen.
+- **Waarschijnlijk niet het bezoekersaantal.** Tien klikken per dag is dun, maar Google noemt geen drempel en wijst niet af op verkeer alleen.
 
-### Buiten de fasen gebouwd
+## 4. Fase A — Meten voordat we bouwen (deze week, eigenaar)
 
-| Onderdeel | Stand |
+Zonder deze vier dingen bouwen we blind.
+
+| # | Wat | Wie |
+|---|---|---|
+| A.1 | Search Console-export over 9 oktober t/m 8 november: per pagina en per zoekvraag. Het eerste zicht op de nieuwe homepage | eigenaar levert, Claude analyseert |
+| A.2 | In AdSense nakijken: is er na 10 september nog een afwijzing geweest, staat er een wachttermijn, en wat zegt het beoordelingsvenster precies | eigenaar |
+| A.3 | De 4 pagina's "gevonden, niet geïndexeerd" en de 4 "alternatief met canonical" opzoeken. Wat Google niet heeft opgehaald, kan een beoordelaar ook niet meewegen | eigenaar levert de lijst |
+| A.4 | Positie van de homepage op "bouwdepot berekenen" (was 3,4) | eigenaar |
+
+**Poort:** A.1 en A.2 zijn er voordat fase B begint. Blijkt uit A.2 dat er een wachttermijn loopt, dan verandert dat de planning, niet het werk.
+
+## 5. Fase B — Het sjabloon uit de aanbiederpagina's (het hoofdwerk)
+
+Dit is de enige wijziging die het gemeten probleem uit sectie 3 rechtstreeks aanpakt. Werk in `scripts/build-voorwaarden.mjs`; de pagina's zijn gegenereerd, dus de bron wordt aangepast, niet de uitvoer.
+
+### B.1 Schrappen — **gedaan op 8 november 2026**
+
+| Sectie | Waarom |
 |---|---|
-| Verbouwroute in stappen | Live. Aanvinken wat je gaat doen, dan alleen daarvan de bedragen; daarna reserve, financiering en rente. De schermen komen uit `data/verbouwposten.json`. Met een getekende doorsnede van een huis |
-| Excel-download | Live. Leeg begrotingstemplate, de ingevulde begroting en de maandtabel van nieuwbouw, gemaakt op het apparaat van de bezoeker (`src/js/xlsx.js`, zonder bibliotheek). In Excel nagerekend |
-| Deelafbeelding | Live. Elke pagina deelt met `og-1200x630.png`; het vorige bestand was leeg |
-| Toetsenbord op de telefoon | Live. Na een schermwissel opent het toetsenbord niet vanzelf; Enter gaat naar het volgende veld |
-| Controle van de rekentools | Gedaan op 14 oktober: één situatie door alle rekenkernen. Ze spreken elkaar niet tegen; vastgelegd in `tests/consistentie.test.mjs`. Besluit: bouwrente en dubbele lasten blijven als losse ingang, renteverlies gaat later op in bouwdepot berekenen |
-| Bouwdepot berekenen | Live op 14 oktober: een instelling voor een vergoeding die na een vast aantal maanden stopt (in de gedeelde rekenkern, dus ook beschikbaar voor nieuwbouw), "Nog te controleren", Excel en link kopiëren. Geen startscherm: wie via Google komt wil direct rekenen |
-| Verbouwroute: tijdens de verbouwing | Klaar om live te gaan: de route vraagt de duur van de verbouwing en toont op het overzicht wat de extra lening per maand kost terwijl er verbouwd wordt, met dezelfde berekening als bouwdepot berekenen. De link naar bouwdepot berekenen neemt bedrag, rente en duur mee |
-| Printoverzicht | Hersteld: het was op zes rekentools kapot sinds de ombouw |
-| Schrijfregels | Vastgelegd in `CLAUDE.md`, sectie 9. Nog niet toegepast op de andere rekenpagina's |
+| "Rekenen met deze voorwaarden" | 0% eigen tekst. Drie linkkaarten naar de vergelijking, de depotplanner en de declaratiegids |
+| "Hoe dit zich verhoudt tot de andere aanbieders" | 6% eigen tekst. Drie zinnen met andere getallen. De vergelijkingspagina doet dit beter en bestaat al |
 
-### Geparkeerd
+De onafhankelijkheidsverklaring onderaan blijft staan. Die is óók dertien keer identiek, maar het is een verklaring, geen vulling.
 
-Op 13 oktober besproken en door de eigenaar geparkeerd tot de site zelf staat zoals gewenst: meer downloadbare templates. Voorkeur van Claude: een declaratielogboek voor de periode dat het depot loopt (per factuur ingediend en uitbetaald, restsaldo, eisen van de gekozen bank), daarna een meerwerklijst voor nieuwbouw, offertes vergelijken voor een verbouwing, en voorbeeldbrieven aan de bank. Gegenereerd bij de build met `src/js/xlsx.js`, zonder aparte pagina per template en zonder e-mailadres te vragen.
+**Wat het opleverde.** Beide secties zijn uit `scripts/build-voorwaarden.mjs` verwijderd, inclusief de functie `vergelijkendeContext`. De dertien pagina's zijn opnieuw gegenereerd: 30 regels korter elk, 162 woorden minder, geen andere wijziging in de diff.
 
-### Wat niet gecontroleerd is
+| | Vóór | Na |
+|---|---|---|
+| Eigen tekst, laagste (ASN) | 17% | 21% |
+| Eigen tekst, hoogste (ING) | 37% | 38% |
+| ABN AMRO / Florius | 22% | 26% |
+| Rabobank | 29% | 33% |
 
-Dit kon niet vanuit de ontwikkelomgeving en ligt bij de eigenaar: hoe de animaties bewegen (bouwplaats, huis, dak op het termijnschema), of de bouwplaats op een echte telefoon soepel loopt, of het toetsenbord daar dicht blijft, de kaart van een gedeelde link in WhatsApp en LinkedIn, en alles uit 6.2. Google ziet bij het renderen van nieuwbouw en verbouwen nu eerst het startscherm; beide pagina's trokken nauwelijks zoekverkeer, maar de positie is het volgen waard.
+Ongeveer vier procentpunt winst, en 322 van de 322 tests blijven groen. **De toen voorgestelde ondergrens van 60% is hiermee niet gehaald en was ook niet te halen**: de resterende sjabloontekst zit in B.2. Dat zijn "maand voor maand" (259 woorden, 23% eigen), "wat stilstaand geld kost" (127, 17%), "wat je zelf moet navragen" (89, 16%) en de inleiding (25, 11%) — samen 500 woorden die nog steeds grotendeels hetzelfde zijn.
 
-## 1. Waar we staan
+**Vervolglinks gecontroleerd.** Door het schrappen van de linkkaarten verliest de pagina geen enkele uitgaande route: de vergelijking staat in het kruimelpad, de depotplanner in de tijdlijnsectie, de renteverliesberekening in de kostensectie en de declaratiegids bij elke declaratie-eis. Nagelopen op `bouwdepot-ing.html` in de browser.
 
-| Gegeven | Stand |
+### B.2 Inkorten en per bank maken
+
+| Sectie | Nu | Straks |
+|---|---|---|
+| "Een depot bij X, maand voor maand" | 259 woorden, 23% eigen. Twee tijdlijnen (verbouwing en nieuwbouw) met dezelfde inleiding en dezelfde vaste regels | Eén tijdlijn, alleen de rijen die bij deze bank afwijken, zonder inleidende alinea |
+| "Wat stilstaand geld kost bij X" | 127 woorden, 17% eigen. Een algemene uitleg met de naam ingevuld | Eén doorgerekend bedrag uit `src/domain/`, met het tarief van déze bank, plus één zin. Bewaakt door een test |
+| "Wat je bij X zelf moet navragen" | 89 woorden, 16% eigen | Alleen de vragenlijst, zonder de vaste inleiding van drie zinnen |
+| Inleiding onder de H1 | 25 woorden, 11% eigen | Eén zin die zegt wat déze bank anders doet, afgeleid uit de dataset |
+
+**Gedaan op 8 november 2026.** De tijdlijn staat nu één keer zodra verbouwing en nieuwbouw op dezelfde maand vallen, met per regel alleen de uitleg die voor beide geldt; lopen ze uiteen, dan blijven twee kolommen staan. De kostensectie begint met een bedrag in plaats van een alinea. De inleidingen van de tijdlijn- en navraagsectie zijn weg of ingekort. Onder elke H1 staat `kenmerk()`: dertien verschillende zinnen, uit de dataset gerekend, bewaakt door `tests/aanbieder-kenmerk.test.mjs` (8 tests, onder meer dat "als enige" en "de langste" strikt uniek zijn en dat niets beweerd wordt wat de bron openlaat). 330 van de 330 tests groen.
+
+| Sectie | Woorden vóór | Na |
+|---|---|---|
+| Maand voor maand | 259 | 173 |
+| Wat stilstaand geld kost | 127 | 105 |
+| Wat je zelf moet navragen | 89 | 74 |
+| Hele pagina | 1.367 | 1.088 |
+
+Eigen tekst per pagina: 17–37% bij de start, 21–38% na B.1, **23–39% nu**.
+
+### B.5 De poort — **verlegd en gebouwd op 18 december 2026**
+
+De 60% is niet gehaald, en de meting laat zien waarom. De pagina uitgesplitst naar wat voor soort tekst het is, gemiddeld over de dertien:
+
+| Soort | Woorden per pagina | Eigen tekst |
+|---|---|---|
+| Labels in de tabel (`dt`) | 62 | **9%** |
+| Waarden uit de bron (`dd`) | 421 | **85%** |
+| Lopende tekst (`p`, `li`) | 510 | **39%** |
+
+De gegevens zelf zijn voor 85% uniek — dat deel was het probleem nooit. De labels zijn per definitie overal gelijk: een vergelijking die "Looptijd verbouwing" dertien keer anders noemt, is geen vergelijking meer. Een ondergrens van 60% over de hele pagina kan een datavergelijking dus niet halen, hoe goed de inhoud ook is.
+
+**Besloten op 18 december 2026:** de poort meet de lopende tekst — wat in een `<p>` of `<li>` staat, met kop en voettekst eruit. Dat is wat wij zelf schrijven en wat een beoordelaar als tekst leest. Labels en waarden tellen niet mee.
+
+Gemeten per pagina viel de site in twee scherp gescheiden groepen uiteen:
+
+| Groep | Pagina's | Eigen lopende tekst |
+|---|---|---|
+| Aanbieders | 13 | 26% (ASN) tot 55% (ING) |
+| Alle overige | 20 | 85% (bouwdepot berekenen) tot 100% |
+
+De voorwaardenvergelijking komt er met 86% heel anders uit dan de 36% van de oude meting. Dat bevestigt de diagnose: die pagina is één grote tabel, en de oude meting rekende haar labels als herhaling aan.
+
+**Daarom twee vloeren, geen streefwaarde.** Eén gezamenlijke grens die de aanbieders laat passeren, zou de twintig andere pagina's ongemerkt laten verslechteren.
+
+- Aanbieders: **22%**
+- Overige pagina's: **80%**
+
+Elke vloer staat een paar punten onder de laagste pagina van zijn groep. Nieuwe sjabloontekst valt zo meteen op, terwijl de huidige stand niet rood staat.
+
+**Gebouwd.** `scripts/eigen-tekst.mjs` doet de meting, `npm run check:eigen-tekst` toont de hele tabel, en `tests/eigen-tekst.test.mjs` laat `npm test` falen zodra een pagina onder haar vloer zakt. Vijf tests: twee controleren dat de meting zelf naar het juiste kijkt (labels en waarden tellen niet mee, kop en voettekst evenmin), één bewaakt de vloeren, één eist dat een vloer omhoog gaat zodra een groep er meer dan 15 punten boven uitkomt, en één vangt pagina's met te weinig tekst om te beoordelen.
+
+Daarbij viel op dat `npm run build` de tests vóór de generatoren draaide: wie een generator aanpaste en de build draaide, testte de HTML van de vorige keer. De volgorde is omgedraaid, zodat de poort ook werkelijk de nieuwe pagina's ziet.
+
+**De 22% is geen eindpunt maar de openstaande schuld uit B.3.** Die hefboom is geen generatorwerk: meer eigen waarnemingen per aanbieder in "Bijzonderheden" (nu 103 woorden, 95% eigen). Dat is bronwerk. Wat in de lopende tekst van de aanbieders nog zwaar meeweegt is de vragenlijst bij "zelf navragen", uit één gedeelde set van twaalf vragen. Korter kan, maar per bank anders formuleren zou variëren om het variëren zijn — precies wat we niet doen.
+
+### B.3 Uitbreiden waar het eigen is
+
+Niet alleen snijden. De 331 woorden van "Alle gepubliceerde voorwaarden" (81% eigen) en de 103 van "Bijzonderheden" (95% eigen) zijn wat de pagina waard maakt. Waar een aanbieder opvallend afwijkt, hoort dat in "Bijzonderheden" te staan — dat is per bank handwerk in de dataset, niet in de generator.
+
+### B.4 Verwachte uitkomst
+
+Rekensom, geen belofte: 1.367 min 712 geschrapte of ingekorte woorden, plus wat B.2 en B.3 teruggeven, komt uit rond **700 à 800 woorden per aanbieder met naar schatting 70 tot 85% eigen tekst**. Korter en scherper. Dat is de bedoeling: een korte pagina die iets zegt telt zwaarder dan een lange die zichzelf herhaalt.
+
+*(De poort zelf staat hierboven, onder B.5. Hij is op 18 december 2026 verlegd naar de lopende tekst en gebouwd.)*
+
+**Klaar wanneer:** elke aanbiederpagina haalt de ondergrens, `npm test` is groen, en drie aanbiederpagina's achter elkaar lezen niet meer als dezelfde pagina met andere getallen.
+
+## 6. Fase C — Wat al gebouwd is, live zetten
+
+Deze staan op `redesign/nieuwbouw-voorbeeld` en zijn op 8 november níét op productie; ik heb de live pagina's ermee vergeleken.
+
+| # | Wat | Stand |
+|---|---|---|
+| C.1 | Doorgerekend voorbeeld op `nieuwbouw.html`: grafiek, één uitgewerkte maand, maandtabel. Bewaakt door `tests/nieuwbouw-voorbeeld.test.mjs` | gebouwd, niet live |
+| C.2 | Antwoord met bedragen bovenaan `bouwrente-nieuwbouw.html` en `dubbele-lasten-nieuwbouw.html`; de drie voorbeelden van dubbele lasten in één tabel. Bewaakt door twee tests | gebouwd, niet live |
+| C.3 | Voettekst uit `data/navigatie.json`, overal gelijk, met de gebruiksvoorwaarden | gebouwd, niet live |
+| C.4 | Verbouwroute "tijdens de verbouwing": wat de extra lening per maand kost terwijl er verbouwd wordt | klaar om live te gaan |
+
+Waarom dit meetelt voor AdSense: 447 van de 2.469 nieuwbouwvertoningen vragen letterlijk om een voorbeeld. Een pagina die bij binnenkomst een leeg formulier toont is voor een beoordelaar lastiger te waarderen dan een pagina die meteen een doorgerekend antwoord laat zien. Het is bovendien werk dat al af is.
+
+**Klaar wanneer:** live, en in Search Console met URL-inspectie opnieuw aangeboden.
+
+## 7. Fase D — Randvoorwaarden (eigenaar, grotendeels buiten de code)
+
+| # | Wat | Waarom |
+|---|---|---|
+| D.1 | In AdSense, bij Privacy en berichten, de knop "Niet toestemmen" aanzetten in de eerste laag, en nagaan of een bezoeker zijn keuze daarna kan wijzigen | Weigeren kan nu pas in twee stappen. Op 22 oktober geparkeerd; het vorige plan zei zelf: oppakken vóór een nieuwe aanvraag. Voor de Autoriteit Persoonsgegevens is "weigeren even makkelijk als accepteren" geen detail |
+| D.2 | Laten nagaan of een site met advertentie-inkomsten naam en adres moet vermelden | Juridische vraag; hoort bij iemand met die kennis |
+| D.3 | De 307 naar `www` een 308 maken | Opruimwerk |
+| D.4 | Geen advertentievakken plaatsen vóór goedkeuring | Voor de beoordeling is de code op de pagina genoeg. Posities ontwerpen we pas na goedkeuring, en dan volgens sectie 10 van `SEO_ADSENSE.md`: nooit tussen invoer en uitkomst |
+
+## 8. De poort: wanneer aanvragen
+
+Niet eerder dan wanneer deze vier waar zijn:
+
+1. Fase B is live en elke aanbiederpagina haalt de ondergrens uit B.5.
+2. Fase C is live.
+3. D.1 is geregeld.
+4. De gewijzigde pagina's zijn opnieuw opgehaald door Google. Te zien aan de datum "laatst gecrawld" in de URL-inspectie van drie aanbiederpagina's en `nieuwbouw.html`.
+
+Punt 4 kost tijd die wij niet bepalen. Reken op **vier tot zes weken na livegang** voordat de aanvraag zin heeft. Eerder aanvragen betekent dat de beoordelaar de oude versie te zien krijgt.
+
+**Bij de aanvraag zelf:** niets anders doen dan opnieuw indienen. Geen tekst erbij, geen pagina's erbij, geen advertentievakken. Noteer de datum van indienen in dit document.
+
+**Bij een volgende afwijzing.** Vooraf afgesproken, zodat het niet in teleurstelling wordt besloten:
+
+- Eerst A.2 opnieuw: staat er een andere reden dan "weinig waarde"? Dan gaat het plan over die reden.
+- Staat er weer "weinig waarde", dan **niet** opnieuw pagina's bijbouwen. De twee overgebleven mogelijkheden zijn: wachten tot het verkeer substantieel is gegroeid, of de aanbiederpagina's opgeven en hun inhoud opnemen in de vergelijkingspagina. Dat laatste is een echte keuze met SEO-verlies; die bespreken we dan, niet nu.
+- Derde mogelijkheid: accepteren dat AdSense niet past en de vraag omdraaien naar wat de site anders zou kunnen opleveren. Zonder beslissing van de eigenaar gebeurt dat niet.
+
+## 9. Wat we niet doen
+
+- **Geen nieuwe pagina's en geen nieuwe rekentool** om het aantal op te hogen. Dat was de analyse van 21 oktober en dat blijft staan: het probleem is niet te weinig, het is te veel van hetzelfde.
+- **Geen algemene artikelen** over wat een bouwdepot is. Die staan er al tientallen keren, en ze zijn precies wat "weinig waarde" betekent.
+- **Geen pagina per bedrag of per stad.**
+- **Geen extra aanbieders.**
+- **Geen advertentievakken vóór goedkeuring.**
+- **Geen opbrengstschattingen.** We weten de opbrengst per bezoeker pas als er advertenties draaien.
+- **Geen verzonnen bankgegevens** om een gat in een pagina te vullen. "Niet gepubliceerd" blijft "niet gepubliceerd"; dat is juist het eigen karakter van de dataset.
+
+## 10. Werk dat niet over AdSense gaat
+
+Overgenomen uit de vorige versie zodat het niet verdwijnt. Het concurreert met fase B en C en wacht dus.
+
+| Onderwerp | Stand |
 |---|---|
-| Klikken uit Google | 949 in drie maanden, ongeveer tien per dag, stabiel |
-| Vertoningen | 27.100, gemiddelde positie 12,5 |
-| Aandeel van de homepage | 823 van de 949 klikken (87%) |
-| Belangrijkste zoekvraag | "bouwdepot berekenen": 282 klikken, positie 3,4 |
-| Geïndexeerd | 32 pagina's; 14 niet (6 doorverwijzingen, 4 dubbele adressen, 4 nog niet opgehaald) |
-| AdSense | Afgewezen op 10 september 2026: "Content van weinig waarde". `ads.txt` is geautoriseerd |
-| Bezoekstatistieken | Geen. Vercel Web Analytics kost geld en blijft uit zolang de site niets oplevert; het script is op 11 oktober van de pagina's gehaald |
-| Bankdata | 13 aanbieders, bestaat sinds 14 augustus; ongeveer één correctieronde per maand; 4 aanbieders niet automatisch te bewaken |
+| `renteverlies-bouwdepot.html` opnemen in bouwdepot berekenen, met een 301 en een SEO-plan | Open. Besluit van 14 oktober. 32 vertoningen; geen AdSense-hefboom |
+| "Hoeveel bouwdepot kan ik krijgen": 3.3, de positie volgen, URL-inspectie aanvragen | Open |
+| Bankdata: wekelijkse bronbewaking, per kwartaal met de hand de vier aanbieders die automatisch ophalen blokkeren (Rabobank, ING, MUNT, Allianz). Zichtbaar logboek per aanbieder | Doorlopend |
+| De omzetting naar "je" uit de generatoren halen nu de dataset zelf "je" zegt | Open |
+| Laadsnelheid meten met PageSpeed Insights op homepage, rekenpagina en nieuwbouw | Open |
+| Handmatig testen: afdrukken, toetsenbordbediening, Safari, een echte telefoon, 1440 px | Open |
+| Aanraakvlakken van links in lopende tekst onder 40 px | Open |
+| Het 3D-huis op stappenplan en verbouwpagina: 140 kB voor versiering | Open |
+| Schrijfregels uit `CLAUDE.md` sectie 9 toepassen op de overige rekenpagina's | Open |
+| Downloadbare templates (declaratielogboek, meerwerklijst, offertes vergelijken) | Geparkeerd 13 oktober |
 
-### Wat het onderzoek liet zien
-
-1. **Mensen komen om te rekenen.** Zoekvragen over berekenen en kosten leveren 418 van de 483 klikken waarvan de zoekvraag bekend is.
-2. **Nieuwbouw is de grootste onbenutte vraag.** 2.469 vertoningen, 6 klikken, gemiddelde positie 30. Bij de concurrentie vond ik geen tool die het maandverloop tijdens de bouw doorrekent.
-3. **Mensen zoeken op bedragen.** "Wat kost een bouwdepot van 30.000 / 50.000 / 100.000 per maand": 804 vertoningen op positie 4.
-4. **Bankvoorwaarden trekken geen verkeer.** Dertien aanbiederpagina's leveren samen 24 klikken. De bank zelf staat erboven.
-5. **Algemene uitleg is er al genoeg.** Banken, adviesketens en gegenereerde blogs vullen de zoekresultaten met dezelfde tekst.
-6. **Tien bezoekers per dag is te weinig** voor het doel van één euro per dag, bij welke advertentieopbrengst ook. Het verkeer moet een veelvoud worden.
-
-### Het risico van dit moment
-
-De homepage scoort op "bouwdepot berekenen", niet de pagina die zo heet (positie 17). De nieuwe homepage is op 9 oktober live gegaan en is een overzichtspagina met een korte rekensom, geen rekenmachine meer. De Search Console-cijfers lopen tot 8 oktober. Of de positie standhoudt is dus nog niet te zien.
-
-## 2. Richting
-
-**De site is de plek waar je uitrekent wat een bouwdepot je per maand kost, met nieuwbouw als specialiteit.** Bankgegevens maken de berekening preciezer; ze zijn geen doel op zich. Er komen geen algemene artikelen.
-
-Wat dit betekent voor keuzes:
-
-- Een wijziging die de rekentools beter vindbaar of bruikbaar maakt gaat voor.
-- Een nieuwe pagina komt er alleen als er aantoonbaar op gezocht wordt en wij er iets uitrekenen of tonen wat elders ontbreekt.
-- De dataset groeit niet; liever minder velden die kloppen dan meer velden die verouderen.
-
-## 3. Doelen en hoe we meten
-
-Doelen zijn richtpunten, geen beloften. Google bepaalt posities, en verkeer volgt met vertraging.
-
-| Doel | Nu | Richtpunt over drie maanden | Bron |
-|---|---|---|---|
-| Positie op "bouwdepot berekenen" | 3,4 | Top 3 behouden, daarna 1 of 2 | Search Console |
-| Klikken per dag | ca. 10 | Aantoonbaar stijgende lijn | Search Console |
-| Nieuwbouwvragen, gemiddelde positie | 29,6 | Eerste pagina (onder de 10) voor de drie grootste vragen | Search Console |
-| Vragen met een bedrag, klikken | 20 | Verdubbeling | Search Console |
-| Wat bezoekers op de site doen | onbekend | Blijft onbekend zolang er geen statistieken zijn; we sturen op Search Console | n.v.t. |
-
-**Wekelijks, vaste dag:** positie en klikken van "bouwdepot berekenen" op de homepage, klikken per dag, en de nieuwbouwvragen. Vastleggen in een eenvoudige tabel, zodat een daling binnen een week zichtbaar is.
-
-## 4. Het werk, in volgorde
-
-### Fase 0 — Meten en beschermen (deze week)
-
-| # | Wat | Waarom | Wie |
-|---|---|---|---|
-| 0.1 | Besloten: Vercel Web Analytics blijft uit (betaald). Script en de passages in privacy en cookies zijn verwijderd | Geen kosten zolang er geen inkomsten zijn | Gedaan |
-| 0.2 | Nulmeting vastleggen: zie `metingen/nulmeting-2026-10-08.md` | Vergelijkingspunt voor alles hierna | Gedaan |
-| 0.3 | Positie van de homepage op "bouwdepot berekenen" dagelijks volgen tot 25 oktober | De nieuwe homepage is het grootste risico | Eigenaar kijkt, Claude analyseert |
-| 0.4 | Openstaand werk afhandelen: eigen 404-pagina live; verrijkte aanbiederpagina's live of terugdraaien | Staat lokaal klaar | Eigenaar beslist |
-| 0.5 | In Search Console de 4 pagina's "gevonden, niet geïndexeerd" opzoeken | Mogelijk nieuwe pagina's die Google nog niet heeft opgehaald | Eigenaar levert de lijst |
-
-**Noodplan bij 0.3:** zakt de homepage merkbaar op "bouwdepot berekenen", dan komt de volledige rekentool terug bovenaan de homepage. Dat is klein werk: de rekenkern en het formulier bestaan.
-
-### Fase 1 — "Bouwdepot berekenen" winnen (week 1 en 2)
-
-Hier zit 87% van het verkeer en staan we al in de top tien. Kleine verbeteringen leveren hier het meest op.
-
-| # | Wat | Onderbouwing |
-|---|---|---|
-| 1.1 | Homepage en rekenpagina naast elkaar leggen tegen de zoekvraag: titel, kop, eerste scherm, wat er te doen valt | Twee pagina's dingen naar dezelfde vraag; nu wint de pagina die er het minst op lijkt |
-| 1.2 | Eén pagina kiezen als antwoord op "bouwdepot berekenen", en de andere daarnaar laten wijzen | Voorkomt dat ze elkaar in de weg zitten. Welke van de twee volgt uit 1.1 en uit de meting van 0.3 |
-| 1.3 | Bedragentabel op de rekenpagina: wat kost een bouwdepot van 10.000 tot 150.000 per maand, bij een paar rentes | 804 vertoningen op letterlijk deze vragen. Uitgerekend met de bestaande rekenkern, met tests |
-| 1.4 | Korte antwoorden op de vragen die mensen stellen ("wat kost een bouwdepot", "betaal je rente over een bouwdepot"), direct onder de tool | Staan nu op positie 2 tot 12 met weinig klikken |
-| 1.5 | De oude pagina `maandlasten-bouwdepot.html` had 849 vertoningen en verwijst nu door naar een anker. Nagaan of dat deel van de rekenpagina die vraag nog beantwoordt | Verkeer dat bij de samenvoeging verloren kan zijn gegaan |
-
-**Klaar wanneer:** de gekozen pagina beantwoordt de zoekvraag in het eerste scherm, de bedragentabel staat er met tests, en de wekelijkse meting laat geen daling zien.
-
-### Fase 2 — Nieuwbouw naar de eerste pagina (week 2 tot 5)
-
-De grootste groeikans, en het onderwerp waar de eigenaar zelf ervaring mee heeft.
-
-| # | Wat | Onderbouwing |
-|---|---|---|
-| 2.1 | Eén doorlopend nieuwbouwplan: bouwrente, maandlast per maand, dubbele lasten en renteverlies in één berekening | Nu vier losse pagina's; de concurrentie heeft dit nergens |
-| 2.2 | Een uitgewerkt voorbeeld van begin tot eind, met bedragen | "Bouwdepot nieuwbouw voorbeeld" 313 vertoningen, "voorbeeld berekening dubbele lasten nieuwbouw" 134 |
-| 2.3 | De pagina's bouwrente en dubbele lasten behouden als ingang, elk met een eigen voorbeeld en een duidelijke stap naar het hele plan | "Bouwrente berekenen" 250 vertoningen op positie 23; "dubbele lasten nieuwbouw berekenen" 190 op positie 18 |
-| 2.4 | Het eigen verhaal: de eigenaar kocht zelf nieuwbouw en miste dit overzicht. Kort, op de nieuwbouwpagina en bij "over ons" | Eigen ervaring weegt zwaar bij financiële onderwerpen en staat nu nergens |
-
-**Klaar wanneer:** een nieuwbouwkoper in één keer zijn hele bouwperiode kan doorrekenen, het voorbeeld klopt met de rekenkern (getest), en de drie grootste nieuwbouwvragen bewegen richting de eerste pagina.
-
-**Financiële zorgvuldigheid:** dit raakt rekenkernen. Elke wijziging volgt sectie 8 van `CLAUDE.md`: model en formule documenteren, uitkomsten onafhankelijk narekenen, grafiek en tabel consistent houden.
-
-### Fase 3 — "Hoeveel bouwdepot kan ik krijgen" (week 4 tot 6)
-
-| # | Wat | Onderbouwing |
-|---|---|---|
-| 3.1 | De leenruimte-tool een eigen, vindbare ingang geven | Ruim 400 vertoningen op "hoeveel bouwdepot kan ik krijgen" en varianten, positie 25. De tool bestaat, maar zit in de verbouwbegroting |
-| 3.2 | Beslissen: eigen pagina, of een sterker deel van de verbouwbegroting | Een eigen pagina betekent een eerdere samenvoeging terugdraaien (`leenruimte.html` verwijst nu door). Dat vraagt een bewuste SEO-keuze |
-| 3.3 | "Bouwdepot aanvragen" (550 vertoningen, positie 68) bekijken: kunnen wij daar iets uitrekenen of tonen, of is dit een vraag voor de bank? | Alleen oppakken als we er echt iets aan toevoegen |
-
-#### Ontwikkelplan fase 3 (17 oktober 2026)
-
-**Onderzoek.**
-- De zoekvragen zijn "hoeveel bouwdepot kan ik krijgen" (232 vertoningen, positie 25), "bouwdepot hoeveel" (105, positie 15) en "hoeveel bouwdepot kan je krijgen" (93, positie 32,5). `/leenruimte.html` had 143 vertoningen voordat het werd doorgestuurd.
-- De pagina's die nu bovenaan staan, rekenen niet zelf: ze noemen woningwaarde en inkomen en verwijzen naar een adviseur.
-- De huidige tool in de verbouwbegroting doet alleen de waardetoets. Op de eigenlijke vraag, "hoeveel kan ik lenen", geeft hij dus geen antwoord.
-
-**Wat de wet bepaalt.** Bron: Tijdelijke regeling hypothecair krediet, versie die geldt vanaf 1-1-2026, wetten.overheid.nl/BWBR0032503.
-
-- **Inkomenstoets (art. 3):**
-  - Toegestane jaarlast = toetsinkomen × percentage uit bijlage 1. Tabel 1 geldt onder de AOW-leeftijd, tabel 2 erboven.
-  - Bij twee aanvragers telt het gezamenlijke inkomen (lid 6).
-  - De last wordt berekend als annuïteit over 30 jaar, met maandelijks achteraf betalen.
-  - Toetsrente: bij een rentevaste periode van 10 jaar of langer de geoffreerde rente, anders de AFM-rente of de geoffreerde rente als die hoger is. De AFM-rente is minimaal 5%; in het vierde kwartaal van 2026 is ze 5%.
-  - Studieschuld: het termijnbedrag gaat gebruteerd van de last af (art. 3a, tabel met bruteringsfactoren).
-- **Wat een aanbieder buiten de last mag laten (art. 3 lid 8 en art. 4):**
-  - het bedrag bij het energielabel (€ 0 tot € 40.000);
-  - voor energiebesparende voorzieningen bij een bestaande woning nog eens € 20.000 (label E-G), € 15.000 (C-D) of € 10.000 (A-A++). Zonder label is dat € 10.000;
-  - voor een alleenstaande met meer dan € 30.000 toetsinkomen tot € 17.000.
-  - Het zijn bevoegdheden ("kan"), geen plichten.
-- **Waardetoets (art. 5):** maximaal 100% van de woningwaarde. Voor de kosten van energiebesparende voorzieningen mag het tot 106%.
-
-**Model.**
-- Maximale hypotheek op inkomen = contante waarde van de toegestane maandlast (30 jaar, toetsrente), plus de bedragen die buiten de last mogen blijven.
-- Maximale hypotheek op waarde = waarde na verbouwing, plus de energiebesparende kosten tot 106%.
-- Extra te lenen = het kleinste van de twee, min de huidige hypotheek, en nooit minder dan nul.
-- **Vereenvoudigingen, op de pagina benoemd:**
-  - het bestaande leningdeel telt ook als annuïteit over 30 jaar (lid 3 staat dat toe);
-  - andere leningen dan de studieschuld zitten er niet in;
-  - boven € 125.000 geldt het percentage van de laatste rij.
-
-**Pagina.**
-- **Adres:** `/leenruimte.html` komt terug als eigen pagina. Google kent het adres al, en het is de naam in het menu. De doorverwijzingen van `maximale-bouwdepot.html`, `eigen-geld-bouwdepot.html` en `?plan=haalbaarheid` gaan erheen.
-- **Kop en titel:**
-  - titel: "Hoeveel bouwdepot kan ik krijgen? Reken je leenruimte uit";
-  - H1: "Hoeveel bouwdepot kun je krijgen?".
-- **Opbouw:** een rekenpagina in de werkruimte-stijl, zonder startscherm.
-  - **Invoer in drie groepen:** inkomen, woning en hypotheek, verbouwing. Studieschuld en AOW staan onder "Meer".
-  - **Uitkomst:** het extra bedrag, welke toets de grens bepaalt, een balk met beide grenzen en de huidige hypotheek, en de extra maandlast.
-  - **"Zo is het gerekend":** elke stap met het percentage uit de wet.
-  - **Verder:** "Nog te controleren", Excel en "link kopiëren".
-- **Tekst onder de tool:**
-  - vier korte antwoorden op de gezochte vragen, met bedragen uit de rekenkern;
-  - één voorbehoud.
-- **De verbouwbegroting** houdt haar waardetoets als onderdeel van de route, en verwijst voor de inkomenstoets naar de nieuwe pagina.
-
-**Werk, in volgorde.**
-1. De tabellen uit de wettekst vastleggen in `src/domain/trhk-2026.js`, met bron en datum. Een test bewaakt de opbouw en controleert steekproeven.
-2. De rekenkern `src/domain/leenruimte.js`, met handberekende tests: nulgevallen, grenzen, partner, AOW, studieschuld, energielabel en 106%.
-3. Pagina, schermcode en stijl.
-4. Aansluiten:
-   - menu (`data/navigatie.json`), homepage, verbouwbegroting en bouwdepot berekenen;
-   - doorverwijzingen in `vercel.json`, Vite-ingang en sitemap.
-5. Controle in de browser op 375 en 1040 px, de build en het opleveringsrapport. Pas na akkoord live.
-
-### Fase 4 — Vertrouwen (doorlopend, begint in week 1)
-
-| # | Wat | Onderbouwing |
-|---|---|---|
-| 4.1 | "Over ons" herschrijven rond het eigen verhaal en de werkwijze | Zie 2.4 |
-| 4.2 | Laten nagaan of een site met advertentie-inkomsten naam en adres moet vermelden | Juridische vraag; hoort bij iemand met die kennis, niet bij Claude |
-| 4.3 | Privacypagina gelijktrekken met wat de site doet: alle lokale opslag, de bewaartermijn, en statistieken zodra die aanstaan | Nu beschrijft ze statistieken die niet verzameld worden en noemt ze niet alle opslag |
-| 4.4 | Voettekst overal gelijk, met een link naar de voorwaarden | Staat nu op zes pagina's |
-
-### Fase 5 — Bankdata beheersbaar houden (week 3, daarna vast ritme)
-
-| # | Wat | Onderbouwing |
-|---|---|---|
-| 5.1 | Per veld beslissen: verandert dit een keuze of een planning? Zo niet, dan uit de dataset | Minder velden om te controleren; de rekentools gebruiken er maar een paar |
-| 5.2 | Vast ritme: wekelijkse bronbewaking blijft; eens per kwartaal de vier aanbieders die niet automatisch te volgen zijn met de hand | Rabobank, ING, MUNT en Allianz blokkeren automatisch ophalen |
-| 5.3 | Zichtbaar logboek per aanbieder: wat is er wanneer gewijzigd | Laat zien dat de gegevens onderhouden worden |
-| 5.4 | Aanbiederpagina's bevriezen: bijhouden, niet uitbreiden | 24 klikken in drie maanden |
-| 5.5 | De omzetting naar "je" uit de generatoren halen | Doet niets meer nu de dataset zelf "je" zegt |
-
-### Fase 6 — Kwaliteit die nog niet gecontroleerd is (verspreid)
-
-| # | Wat |
-|---|---|
-| 6.1 | Laadsnelheid meten met PageSpeed Insights op homepage, rekenpagina en nieuwbouw. Mijn eigen meting was niet betrouwbaar |
-| 6.2 | Handmatig testen wat nog nergens is gedaan: afdrukken, toetsenbordbediening, Safari, een echte telefoon, 1440 px |
-| 6.3 | Aanraakvlakken van links in lopende tekst vergroten waar ze onder de 40 px blijven |
-| 6.4 | `favicon.ico` toevoegen; geeft nu een 404 |
-| 6.5 | Het 3D-huis op stappenplan en verbouwpagina: 140 kB voor versiering. Meten of het de laadtijd schaadt en dan beslissen |
-
-### Fase 7 — AdSense (pas na fase 1 en 2)
-
-| # | Wat | Onderbouwing |
-|---|---|---|
-| 7.1 | Advertentieposities ontwerpen: vaste vakken onder de uitkomst en tussen uitlegsecties, nooit tussen invoer en uitkomst | Er staan nu geen vakken; auto-advertenties kiezen zelf een plek |
-| 7.2 | Controleren dat het Europese toestemmingsbericht in AdSense gepubliceerd is en voor een Nederlandse bezoeker opent | De koppeling laadt, maar de dialoog heb ik niet zien openen |
-| 7.3 | Opnieuw aanvragen wanneer: de wijzigingen uit fase 1 en 2 zijn geïndexeerd, én de klikken per dag aantoonbaar gestegen zijn | Opnieuw aanvragen na alleen cosmetische wijzigingen helpt zelden |
-| 7.4 | Vooraf afspreken wat we doen bij een tweede afwijzing | Zie sectie 6 |
-
-## 5. Wat we niet doen
-
-- **Geen algemene artikelen** over wat een bouwdepot is of hoe het werkt. Dat staat er al tientallen keren.
-- **Geen extra aanbieders of aanbiederpagina's.**
-- **Geen pagina per bedrag** ("bouwdepot van 30.000"). Eén tabel beantwoordt die vragen; losse pagina's zouden dun en bijna identiek zijn.
-- **Geen nieuwe 3D of animatie** tot het verkeer groeit.
-- **Geen opbrengstschattingen.** De opbrengst per bezoeker kennen we pas als er advertenties draaien.
-
-## 6. Risico's en wat onzeker blijft
+## 11. Risico's
 
 | Risico | Wat we weten | Wat we doen |
 |---|---|---|
-| De homepage verliest zijn positie | Nog niet te zien; cijfers lopen tot 8 oktober | Fase 0.3 met noodplan |
-| AdSense wijst opnieuw af | Google licht "weinig waarde" niet toe en noemt geen minimum | Pas aanvragen bij groei. Bij afwijzing: bespreken of een ander advertentienetwerk of verdienmodel past bij de onafhankelijkheid van de site |
-| Groei blijft uit | Posities reageren traag, vaak weken | Per fase meten; na fase 2 evalueren of de richting klopt |
-| Motivatie | De eigenaar wil uren investeren als het iets oplevert | Na drie maanden een eerlijk moment: is het verkeer gegroeid? Zo niet, dan onderhoud terugbrengen tot het minimum |
-| Bankdata veroudert | Vier aanbieders zonder automatisch vangnet | Fase 5.2 |
-| Zoekvraag kleiner dan gedacht | Bij posities boven de 30 onderschatten vertoningen de vraag, maar hoeveel is onbekend | Eerst de vragen waar we al in de top twintig staan |
+| Google wijst opnieuw af | Geen toelichting, geen drempel | Sectie 8 ligt vooraf vast |
+| Kortere aanbiederpagina's verliezen posities | Ze staan nu op 7 tot 14 en leveren samen 24 klikken per drie maanden. Wat eruit gaat is tekst die elders op de site al staat, geen bankgegeven | Posities van vijf aanbieders wekelijks volgen na livegang. Het geschrapte is in git terug te halen |
+| De homepage verliest "bouwdepot berekenen" | Positie 3,4 op 8 oktober, daarna onbekend | A.4, en het noodplan uit de vorige versie blijft: de volledige rekentool terug bovenaan de homepage |
+| Tien bezoekers per dag blijft tien | Posities reageren traag | Niet oplosbaar binnen dit plan. AdSense-goedkeuring maakt de site niet drukker; dat is sectie 10-werk |
+| Bankdata veroudert tijdens het werk | Vier aanbieders zonder vangnet | Bronbewaking loopt door tijdens fase B |
+| Het werk verzandt | Fase B raakt dertien pagina's tegelijk | B.5 maakt "klaar" meetbaar, zodat het een afrondbare taak is |
 
-## 7. Beslissingen voor de eigenaar
+## 12. Beslissingen voor de eigenaar
 
-1. **Akkoord met de richting** uit sectie 2: rekenen en nieuwbouw voorop, bankdata ondersteunend, geen algemene artikelen?
-2. ~~Openstaand werk~~ Besloten: alles live gezet op 11 oktober.
-3. ~~Vercel Analytics aanzetten of verwijderen~~ Besloten: uit, verwijderd.
-4. **Fase 3.2:** mag een eerdere samenvoeging (leenruimte) worden teruggedraaid als de cijfers daarom vragen?
-5. **Evaluatiemoment:** spreken we af om na drie maanden te beslissen over doorgaan of terugschalen?
+1. **Akkoord met de diagnose?** Dat de aanbiederpagina's het probleem zijn, en niet het aantal pagina's of het ontwerp.
+2. **Akkoord met inkorten in plaats van uitbreiden?** Fase B maakt dertien pagina's korter. Dat voelt tegennatuurlijk als het oordeel "weinig waarde" was.
+3. ~~De ondergrens uit B.5~~ Besloten op 18 december: meten over de lopende tekst, met twee vloeren (22% voor aanbieders, 80% voor de rest). Gebouwd en in `npm test`.
+4. **D.1:** gaat de weigerknop aan? Het is een instelling van een paar minuten, maar wel een voorwaarde.
+5. **Volgorde:** eerst B (het hoofdwerk, enkele dagen) en dan C live, of eerst C live omdat het al af is?
 
-## 8. Eerste stap na goedkeuring
+## 13. Waar het werk staat
 
-Fase 0.2 en 1.1: de nulmeting vastleggen en de homepage en de rekenpagina naast elkaar leggen tegen "bouwdepot berekenen". Dat kost weinig, verandert nog niets aan de site, en bepaalt of het risico uit sectie 1 echt is.
+**Gedaan:** B.1 en B.2 op 8 november 2026, B.5 op 18 december 2026. Alles op `redesign/nieuwbouw-voorbeeld`. Nog niet gecommit en niet live.
+
+**Nu aan de beurt:**
+1. A.1 en A.2 bij de eigenaar.
+2. B.3, bronwerk: meer eigen waarnemingen per aanbieder in "Bijzonderheden". Dat is wat het aandeel eigen tekst nog eerlijk kan laten stijgen, en wat de vloer van 22% omhoog brengt.
+3. Fase C live zetten.

@@ -129,14 +129,22 @@ export function verdieping(a, bank, gebeurtenissen, { esc }) {
 ${rij.map((g) => `                    <li${g.zonder ? ' class="is-zonder"' : ''}><span>${esc(g.wanneer)}</span><div><strong>${esc(g.naam)}</strong>${g.uitleg ? `<p>${esc(g.uitleg)}</p>` : ''}</div></li>`).join('\n')}
                 </ol>`;
   const lv = lijn('verbouw'), ln = lijn('nieuwbouw');
-  const gelijk = JSON.stringify(lv) === JSON.stringify(ln);
+  // Vaak vallen de momenten voor verbouwing en nieuwbouw op dezelfde maand en
+  // verschilt alleen de uitleg, omdat die het soort noemt ("24 maanden voor
+  // nieuwbouw"). Twee kolommen zetten dan dezelfde tijdlijn twee keer neer.
+  // Daarom: één tijdlijn zodra de momenten gelijk zijn, en per regel alleen de
+  // uitleg die voor beide geldt. Wat dan wegvalt herhaalt de maand ernaast.
+  const zelfdeMomenten = lv.length === ln.length
+    && lv.every((g, i) => g.wanneer === ln[i].wanneer && g.naam === ln[i].naam);
+  const samen = zelfdeMomenten
+    ? lv.map((g, i) => ({ ...g, uitleg: g.uitleg === ln[i].uitleg ? g.uitleg : '' }))
+    : null;
   const tijdlijn = `
         <section class="wr-wrap wr-sectie" id="maand-voor-maand">
                 <p class="ui-opschrift">In de tijd</p>
                 <h2>Een depot bij ${esc(a.naam)}, maand voor maand</h2>
-                <p class="wr-lead ul-lead">Dezelfde termijnen als in de tabel, maar dan in de volgorde waarin je ze tegenkomt. Geteld vanaf de maand waarin het depot opent.</p>
-${gelijk
-    ? `                <h3 class="ul-tussenkop">Verbouwing en nieuwbouw</h3>\n${maanden(lv)}`
+${samen
+    ? `                <h3 class="ul-tussenkop">Verbouwing en nieuwbouw</h3>\n${maanden(samen)}`
     : `                <div class="ul-tweeluik">
                     <div>
                 <h3 class="ul-tussenkop">Verbouwing van een bestaande woning</h3>
@@ -147,7 +155,7 @@ ${maanden(lv)}
 ${maanden(ln)}
                     </div>
                 </div>`}
-                <p class="wr-voorbehoud ul-na-lijst">Wil je dit met je eigen passeerdatum zien? De <a href="depotplanner.html">depotplanner</a> zet er datums bij en maakt er een agendabestand van.</p>
+                <p class="wr-voorbehoud ul-na-lijst">Met je eigen passeerdatum erbij: de <a href="depotplanner.html">depotplanner</a>.</p>
         </section>`;
 
   /* --- 2. Wat stilstaand geld kost --- */
@@ -171,10 +179,9 @@ ${s.perioden.map((p) => `                    <div>
                 <h2>Wat stilstaand geld kost bij ${esc(a.naam)}</h2>
 ${bv === null
     ? `                <div class="wr-proza">
-                    <p>${esc(a.naam)} rekent geen rente over het deel van het depot dat je nog niet hebt opgenomen, en vergoedt er ook niets over. Geld dat nog in depot staat kost hier dus niets. Je maandlast groeit mee met wat je opneemt: elke declaratie verhoogt het bedrag waarover je rente betaalt.</p>
-                    <p>Bij de meeste andere aanbieders werkt het andersom: daar betaal je vanaf de eerste dag rente over het hele depot en krijg je een vergoeding terug. Het verschil zie je in de <a href="renteverlies-bouwdepot.html">renteverliesberekening</a>.</p>
+                    <p><strong>${euro(0)} per maand.</strong> Je betaalt hier alleen rente over wat je al hebt opgenomen, dus stilstaand depotgeld kost niets. Elke declaratie verhoogt wel het bedrag waarover je rente betaalt. Bij de andere aanbieders werkt het andersom: rente over het hele depot, met een vergoeding terug &mdash; zie de <a href="renteverlies-bouwdepot.html">renteverliesberekening</a>.</p>
                 </div>`
-    : `                <p class="wr-lead ul-lead">Per ${euro(VOORBEELD.bedrag)} die nog in depot staat, bij een hypotheekrente van ${VOORBEELD.rentePercent}%. Kosten zijn hier de rente die je betaalt min de vergoeding die je ontvangt, bruto.</p>
+    : `                <p class="wr-lead ul-lead">Per ${euro(VOORBEELD.bedrag)} in depot, bij ${VOORBEELD.rentePercent}% hypotheekrente. Bruto: betaalde rente min ontvangen vergoeding.</p>
 ${bv === bn
     ? `                <h3 class="ul-tussenkop">Verbouwing en nieuwbouw</h3>\n${bv}`
     : `                <div class="ul-tweeluik">
@@ -187,7 +194,7 @@ ${bv}
 ${bn}
                     </div>
                 </div>`}
-                <p class="wr-voorbehoud ul-na-lijst">Een voorbeeld, geen offerte: je eigen rente en opnametempo geven een ander bedrag. Reken het na in de <a href="renteverlies-bouwdepot.html">renteverliesberekening</a>.</p>`}
+                <p class="wr-voorbehoud ul-na-lijst">Je eigen rente en opnametempo geven een ander bedrag: <a href="renteverlies-bouwdepot.html">reken het na</a>.</p>`}
         </section>`;
 
   /* --- 3. Declareren --- */
@@ -213,7 +220,7 @@ ${eisen.map((e) => `                    <div>
         <section class="wr-wrap wr-sectie" id="navragen">
                 <p class="ui-opschrift">Niet gepubliceerd</p>
                 <h2>Wat je bij ${esc(a.naam)} zelf moet navragen</h2>
-                <p class="wr-lead ul-lead">Op deze ${open.length === 1 ? 'vraag geeft' : `${open.length} vragen geeft`} ${esc(a.naam)} publiek geen antwoord. Stel ze schriftelijk en bewaar het antwoord; een mondelinge toezegging helpt je niet als een declaratie later wordt afgewezen.</p>
+                <p class="wr-lead ul-lead">Hierop publiceert ${esc(a.naam)} geen antwoord. Vraag het schriftelijk en bewaar wat je terugkrijgt.</p>
                 <ul class="wr-lijst wr-proza">
 ${open.map((v) => `                    <li>${esc(v)}</li>`).join('\n')}
                 </ul>
