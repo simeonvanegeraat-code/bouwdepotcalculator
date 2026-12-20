@@ -24,7 +24,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { headerHtml } from './build-header.mjs';
+import { headerHtml, voetHtml } from './build-header.mjs';
 import { jij } from './aanspreekvorm.mjs';
 import { verdieping } from './aanbieder-verdieping.mjs';
 // Dezelfde termijnregels als de depotplanner. build-bankdata.mjs draait in
@@ -290,10 +290,7 @@ ${headerHtml(bestand)}
 
 ${jijTekst(inhoud.replace('%KRUIMEL%', kruimelHtml(kruimel)))}
 
-    <footer class="ui-voet">
-        <span>&copy; 2026 BouwdepotCalculator.nl &mdash; informatie, geen advies</span>
-        <nav aria-label="Over deze site"><a href="methodologie.html">Methodologie</a><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="over-ons.html">Over ons</a><a href="contact.html">Contact</a></nav>
-    </footer>
+${voetHtml(bestand)}
 ${script ? `\n    <script type="module" src="${script}"></script>\n` : ''}${schema}
 </body>
 </html>
@@ -547,6 +544,98 @@ function rij(label, inhoud, detail) {
 
 const mnd = (n) => (typeof n === 'number' ? `${n} maanden` : LEEG);
 
+/** Geldt voor deze aanbieder alleen rente over wat al is opgenomen? */
+const geenRente = (x) => x.rentevergoeding?.model === 'rente-alleen-over-opgenomen';
+
+/** De maximale looptijd inclusief verlenging, of null als die niet vaststaat. */
+const maxLooptijd = (x, soort) => {
+  const t = totaal(
+    soort === 'verbouw' ? x.looptijdVerbouwMaanden : x.looptijdNieuwbouwMaanden,
+    x.verlengingMaanden?.[soort]);
+  return t && t.zeker ? t.totaal : null;
+};
+
+/**
+ * De zin onder de H1: wat deze aanbieder anders doet dan de rest.
+ *
+ * Vervangt een zin die op alle dertien pagina's gelijk was, op de naam na.
+ * Uitsluitend beschrijvend en volledig uit de dataset gerekend, zodat hij
+ * klopt zodra er een aanbieder bij komt of een voorwaarde verandert.
+ * "De langste" en "als enige" worden tegen alle andere aanbieders getoetst en
+ * alleen beweerd bij een strikt unieke uitschieter. Is er niets onderscheidends
+ * te rekenen, dan valt de zin terug op wat de pagina biedt.
+ * Bewaakt door tests/aanbieder-kenmerk.test.mjs.
+ */
+function kenmerk(a) {
+  const allen = data.aanbieders;
+  const anderen = allen.filter((x) => x.id !== a.id);
+  const naam = esc(a.naam);
+  const n = allen.length;
+  const uniek = (test) => test(a) && !anderen.some(test);
+  const minderheid = (test) => test(a) && allen.filter(test).length * 2 < n;
+
+  // 1. Een ander rentemodel is het grootste verschil dat er is.
+  if (uniek(geenRente)) {
+    return `Als enige van de ${n} vergeleken aanbieders rekent ${naam} geen rente over het deel dat nog in depot staat: je betaalt pas zodra je opneemt.`;
+  }
+
+  // 2. De uiterste looptijd, alleen bij een strikt unieke uitschieter.
+  for (const soort of ['verbouw', 'nieuwbouw']) {
+    const mij = maxLooptijd(a, soort);
+    if (mij == null) continue;
+    const rest = anderen.map((x) => maxLooptijd(x, soort)).filter((m) => m != null);
+    if (rest.length < 2) continue;
+    const label = soort === 'verbouw' ? 'een verbouwing' : 'nieuwbouw';
+    if (mij > Math.max(...rest)) return `Met ${mij} maanden heeft ${naam} de langste looptijd voor ${label} van de ${n} vergeleken aanbieders.`;
+    if (mij < Math.min(...rest)) return `Met ${mij} maanden heeft ${naam} de kortste looptijd voor ${label} van de ${n} vergeleken aanbieders.`;
+  }
+
+  // 3. Zelf betalen in plaats van declareren verandert het hele gebruik.
+  if (uniek((x) => x.opnamemethode === 'zelf-betalen')) {
+    return `Bij ${naam} betaal je rekeningen zelf vanuit het depot, zonder declaratie die eerst wordt beoordeeld.`;
+  }
+
+  // 4. Wie zelf aan verlengen moet denken en wie niet.
+  if (uniek((x) => x.verlengingAanvragen?.status === 'niet-van-toepassing')) {
+    return `Verlengen hoeft bij ${naam} niet te worden aangevraagd: dat gaat vanzelf.`;
+  }
+  if (minderheid((x) => x.verlengingAanvragen?.soort === 'bericht-van-bank')) {
+    return `${naam} laat zelf weten dat de einddatum nadert; bij de meeste aanbieders in deze vergelijking moet je daar zelf aan denken.`;
+  }
+
+  // 5. Of de vergoeding het depot uitdient. Alleen beweren waar de bron
+  //    zowel de duur als de uiterste looptijd geeft.
+  const duur = a.rentevergoeding?.vergoedingMaanden?.verbouw;
+  const max = maxLooptijd(a, 'verbouw');
+  const rekenbaar = !geenRente(a) && !a.rentevergoeding?.vergoedingNaVerlengingOnbekend
+    && typeof duur === 'number' && max != null;
+  if (rekenbaar && duur < max) {
+    return `De depotvergoeding stopt bij ${naam} na ${duur} maanden, terwijl het depot tot ${max} maanden open kan staan.`;
+  }
+  if (rekenbaar && duur >= max) {
+    return `De depotvergoeding loopt bij ${naam} de volle ${max} maanden door, tot het depot zelf afloopt.`;
+  }
+
+  // 6. Wat de bron openlaat is hier zelf het kenmerk.
+  if (a.rentevergoeding?.vergoedingNaVerlengingOnbekend) {
+    return `Of de depotvergoeding doorloopt wanneer je verlengt, publiceert ${naam} niet; tot de standaardlooptijd staat ze vast.`;
+  }
+  if (a.verlengingMaanden?.mogelijkMaarDuurOnbekend) {
+    return `${naam} maakt verlengen mogelijk maar publiceert niet met hoeveel maanden, dus een uiterste einddatum is hier niet te geven.`;
+  }
+  if (a.verlengingMaanden?.geenVerlengingGepubliceerd && typeof a.looptijdVerbouwMaanden === 'number') {
+    return `${naam} publiceert geen verlenging: reken op de ${a.looptijdVerbouwMaanden} maanden standaardlooptijd als een harde einddatum.`;
+  }
+
+  const niet = ['maxPerOpname', 'verlengingAanvragen', 'doorlooptijdUitbetaling', 'voorschieten', 'eigenArbeid', 'restant']
+    .filter((k) => a[k] == null || a[k].status === 'niet-gepubliceerd').length;
+  if (niet >= 2) {
+    return `${naam} publiceert ${niet} van de voorwaarden in deze vergelijking niet; die staan hieronder als &lsquo;niet gepubliceerd&rsquo;.`;
+  }
+
+  return `Looptijd, verlenging, depotvergoeding, bewijsstukken en uitbetaling zoals ${naam} die zelf publiceert.`;
+}
+
 function bouwAanbieder(a) {
   const v = a.verlengingMaanden || {};
   const bronnen = [a.bron, ...(a.bronnen || [])].filter(Boolean);
@@ -609,7 +698,7 @@ function bouwAanbieder(a) {
         <section class="wr-wrap wr-kop ul-kop" id="inhoud">
             %KRUIMEL%
             <h1>Bouwdepot bij ${esc(a.naam)}</h1>
-            <p class="wr-lead">Looptijd, verlenging, depotvergoeding, bewijsstukken en uitbetaling zoals ${esc(a.naam)} die zelf publiceert.</p>
+            <p class="wr-lead">${kenmerk(a)}</p>
             <p class="ui-opschrift">Gepubliceerde voorwaarden &middot; ${controle(a)}</p>
         </section>
 
@@ -638,7 +727,7 @@ ${rijen}
 ${diep.tijdlijn}
 ${diep.kosten}
 ${diep.declareren}
-${vergelijkendeContext(a)}${diep.navragen}${
+${diep.navragen}${
   a.bijzonderheden?.length
     ? `
         <section class="wr-wrap wr-sectie">
@@ -659,25 +748,6 @@ ${a.bijzonderheden.map((b) => `                    <li>${esc(b)}</li>`).join('\n
 ${bronnen.map((b) => `                        <li><a href="${esc(b)}" target="_blank" rel="noopener noreferrer nofollow">${esc(b)}</a></li>`).join('\n')}
                     </ul>
                     <p class="wr-voorbehoud">Voorwaarden wijzigen en kunnen per hypotheekvorm verschillen. Ziet u een afwijking? <a href="contact.html">Laat het weten</a>.</p>
-                </div>
-        </section>
-
-        <section class="wr-wrap wr-sectie">
-                <p class="ui-opschrift">Verder</p>
-                <h2>Rekenen met deze voorwaarden</h2>
-                <div class="wr-register">
-                    <a href="${HUB}">
-                        <strong>Alle aanbieders vergelijken</strong>
-                        <span>Looptijd, vergoeding en bewijsstukken van ${data.aanbieders.length} geldverstrekkers naast elkaar.</span>
-                    </a>
-                    <a href="depotplanner.html">
-                        <strong>Depotplanner</strong>
-                        <span>Wanneer het depot afloopt en wanneer verlengen geregeld moet zijn, vanaf uw passeerdatum.</span>
-                    </a>
-                    <a href="bouwdepot-declaratie-afgewezen.html">
-                        <strong>Declaratie afgewezen</strong>
-                        <span>De redenen waarop een declaratie stukloopt, met de eisen per aanbieder.</span>
-                    </a>
                 </div>
         </section>
 
@@ -716,74 +786,6 @@ ${DISCLAIMER}
     inhoud,
     schema,
   });
-}
-
-/**
- * Plaatst één aanbieder feitelijk tussen de andere. Uitsluitend beschrijvend:
- * "de kortste termijn in deze vergelijking" is een feit, "de slechtste bank" een oordeel.
- * Wordt berekend, zodat de tekst klopt zodra er aanbieders bijkomen.
- */
-function vergelijkendeContext(a) {
-  const punten = [];
-  const anderen = data.aanbieders.filter((x) => x.id !== a.id);
-  if (!anderen.length) return '';
-
-  const totVan = (x, soort) => {
-    const t = totaal(
-      soort === 'verbouw' ? x.looptijdVerbouwMaanden : x.looptijdNieuwbouwMaanden,
-      x.verlengingMaanden?.[soort]);
-    return t && t.zeker ? t.totaal : null;
-  };
-
-  for (const soort of ['verbouw', 'nieuwbouw']) {
-    const mij = totVan(a, soort);
-    if (mij == null) continue;
-    const rest = anderen.map((x) => totVan(x, soort)).filter((n) => n != null);
-    if (rest.length < 2) continue;
-    const label = soort === 'verbouw' ? 'een verbouwing van een bestaande woning' : 'nieuwbouw';
-    const laagste = Math.min(mij, ...rest), hoogste = Math.max(mij, ...rest);
-    if (mij === laagste && mij !== hoogste) {
-      punten.push(`Voor ${label} is dit met ${mij} maanden inclusief verlenging de <strong>kortste</strong> termijn van de ${data.aanbieders.length} vergeleken aanbieders. De langste is ${hoogste} maanden.`);
-    } else if (mij === hoogste && mij !== laagste) {
-      punten.push(`Voor ${label} is dit met ${mij} maanden inclusief verlenging de <strong>langste</strong> termijn van de ${data.aanbieders.length} vergeleken aanbieders. De kortste is ${laagste} maanden.`);
-    } else {
-      punten.push(`Voor ${label} ligt de maximale termijn van ${mij} maanden tussen de kortste (${laagste}) en de langste (${hoogste}) in deze vergelijking.`);
-    }
-  }
-
-  const geenRente = /^geen/i.test(a.rentevergoeding?.waarde || '');
-  const metRente = anderen.filter((x) => !/^geen/i.test(x.rentevergoeding?.waarde || '')).length;
-  if (geenRente && metRente) {
-    punten.push(`Anders dan ${metRente} van de ${anderen.length} overige aanbieders wordt hier geen vergoeding over het depotsaldo betaald. Daar staat tegenover dat er ook geen rente wordt gerekend over het deel dat nog niet is opgenomen, waardoor een renteverliesberekening hier niet op dezelfde manier opgaat.`);
-  } else if (!geenRente && anderen.some((x) => /^geen/i.test(x.rentevergoeding?.waarde || ''))) {
-    punten.push(`Er wordt hier wel een vergoeding over het depotsaldo betaald. Dat is niet vanzelfsprekend: niet elke aanbieder in deze vergelijking doet dat.`);
-  }
-
-  // Bijna elke aanbieder laat de vergoeding eerder aflopen dan het depot zelf,
-  // maar iedereen verwoordt dat anders. Niet tonen bij aanbieders zonder vergoeding.
-  const rentetekst = `${a.rentevergoeding?.waarde || ''} ${a.rentevergoeding?.detail || ''}`;
-  if (!geenRente && /beperkt|stopt|geen rente|eerste \d+ maanden|na \d+ maanden|maximaal \d+ maanden|voorbij \d+ jaar/i.test(rentetekst)) {
-    punten.push(`Let op het verschil tussen de looptijd van het depot en de duur van de vergoeding: die lopen hier niet gelijk op. Het depot kan dus nog open staan terwijl er geen vergoeding meer tegenover staat.`);
-  }
-
-  const onbekend = ['maxPerOpname', 'verlengingAanvragen', 'doorlooptijdUitbetaling', 'voorschieten']
-    .filter((k) => a[k] == null || a[k].status === 'niet-gepubliceerd');
-  if (onbekend.length >= 2) {
-    punten.push(`Van deze aanbieder zijn ${onbekend.length} gegevens niet publiek terug te vinden. Vraag die punten expliciet na bij uw adviseur voordat u tekent.`);
-  }
-
-  if (!punten.length) return '';
-
-  return `
-        <section class="wr-wrap wr-sectie">
-                <p class="ui-opschrift">In verhouding</p>
-                <h2>Hoe dit zich verhoudt tot de andere aanbieders</h2>
-                <ul class="wr-lijst wr-proza">
-${punten.map((p) => `                    <li>${p}</li>`).join('\n')}
-                </ul>
-                <p class="wr-voorbehoud ul-na-lijst">Beschrijft uitsluitend gepubliceerde voorwaarden; geen oordeel over welke aanbieder beter past. Zie <a href="${HUB}">de volledige vergelijking</a>.</p>
-        </section>
-`;
 }
 
 // ---------------------------------------------------------------- schrijven
