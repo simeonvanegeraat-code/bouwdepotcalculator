@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-21",
+  "bijgewerkt": "2026-12-28",
   "bronnen": {
     "https://www.abnamro.nl/nl/prive/hypotheken/hypotheek-afsluiten/bouwdepot/voorwaarden-bouwdepot.html": {
       "hash": "29eb29b8b1e283fa",
@@ -81,24 +81,24 @@
       ]
     },
     "https://www.florius.nl/hypotheek/bouwdepot-beheren": {
-      "hash": "b67d04dcee31d403",
+      "hash": "5592448642d41273",
       "aantal": 18,
       "zinnen": [
         "Als er geen geld meer op je bouwdepot staat, sluiten we de rekening Is de verbouwing of de nieuwbouw klaar en zit er nog minder dan 7.500 euro in je bouwdepot?",
         "Bij een bouwdepot voor nieuwbouw is dit na 30 maanden.",
+        "Bij een nieuwbouwdepot is dit maximaal 24 maanden.",
         "Bij verbouw van een bestaande woning kun je maximaal 36 maanden gebruikmaken van een bouwdepot.",
         "Blijft er meer dan 7.500 euro in het bouwdepot over?",
         "Bouwdepot in het kort Speciaal voor verbouw en nieuwbouw Betalingen regelen via de app Altijd inzicht in je bouwdepot met mijnFlorius Stappenplan bouwdepot Jouw bouwdepot aanvragen in 5 stappen Maak een afspraak met een hypotheekadviseur Met jouw hypotheekadviseur spreek je af welk bedrag je wil lenen voor de verbouwing of nieuwbouw van je huis.",
+        "Dan kun je het bouwdepot onder voorwaarden eenmalig verlengen met 12 maanden.",
         "Dan kun je maximaal 48 maanden gebruikmaken van een bouwdepot.",
         "De nota/factuur is niet ouder dan 6 maanden dan de datum wanneer u het renteaanbod kreeg.",
         "Dit doe je door contact met ons op te nemen via 033 - 752 50 00 of door het formulier ‘Bouwdepot verlengen of stopzetten’ in te vullen.",
         "Heb je geen deel van je bouwdepot gereserveerd voor energiebesparing en staat er minder dan €7.500 in het bouwdepot?",
         "Heb je in december 2026 een actief bouwdepot?",
-        "Hiervoor gelden verschillende regels voor verbouw en nieuwbouw: Verbouw: je kunt het bouwdepot eenmalig verlengen met 6 maanden.",
-        "Je ontvangt alleen rentevergoeding over de eerste 6 maanden van deze verlengingsperiode.",
+        "Je ontvangt de rentevergoeding gedurende maximaal 18 maanden.",
         "Let op : bij een bouwdepot voor een verbouwing van een bestaande woning betalen we na 18 maanden geen rentevergoeding meer over het bedrag in het bouwdepot.",
         "Na goedkeuring wordt het bedrag meestal overgemaakt binnen 2 werkdagen.",
-        "Nieuwbouw: je kunt het bouwdepot eenmalig verlengen met 12 maanden.",
         "Of vraag je vóór 14 december 2026 een bouwdepot aan?",
         "Staat er meer dan € 15.000 in je bouwdepot?",
         "Vraag dan ons declaratieformulier op via 033 - 752 50 00."
@@ -129,7 +129,7 @@
       ]
     },
     "https://obvion.nl/hypotheek/afsluiten/bouwdepot/": {
-      "hash": "46a4c3183d09f18e",
+      "hash": "b104d3918f551b92",
       "aantal": 17,
       "zinnen": [
         "Als er minder dan € 2.500 over is op uw bouwdepot, betalen we dat bedrag aan u uit.",
@@ -143,7 +143,7 @@
         "Factuur betalen via MijnObvion (Verwijst naar een externe website) 5% regeling bij oplevering nieuwbouw Met de 5%-regeling regelt u dat de aannemer uw nieuwbouwwoning op tijd en zonder gebreken oplevert.",
         "Het Service Centrum is van maandag tot en met vrijdag bereikbaar van 8:30 uur tot 17:30 uur via telefoonnummer 088 1470 200.",
         "Looptijd bouwdepot verlengen Vanaf het moment dat uw bouwdepot is geopend, mag dit maximaal 2 jaar lopen.",
-        "Permissies Rentemail E-mail Versturen Snel vinden Actuele hypotheekrente Obvion Bouwdepot - hoe en wat Hypotheekadvies bij Obvion Reactietermijnen lopende hypotheek Zelf doen Maximale hypotheek berekenen Vind een adviseur Veelgestelde vragen Downloads Algemene voorwaarden Brochures en formulieren Overzicht incassodatums 2026 Rentehistorie van onze hypotheken Obvion.",
+        "Permissies Rentemail E-mail Recaptcha Versturen Snel vinden Actuele hypotheekrente Obvion Bouwdepot - hoe en wat Hypotheekadvies bij Obvion Reactietermijnen lopende hypotheek Zelf doen Maximale hypotheek berekenen Vind een adviseur Veelgestelde vragen Downloads Algemene voorwaarden Brochures en formulieren Overzicht incassodatums 2026 Rentehistorie van onze hypotheken Obvion.",
         "Uiterlijk op de opleveringsdatum van uw woning betaalt u: de laatste aanneemtermijn (voorbeeld bij 10% van de aanneemsom: 5% naar de aannemer en 5% naar de notaris) de eventuele meerwerkfacturen Drie maanden na de oplevering betaalt de notaris de laatste 5% aan de aannemer.",
         "Vanaf het moment dat uw bouwdepot is geopend, mag dit maximaal 2 jaar lopen.",
         "Vanaf het moment dat uw duurzaamheidsdepot is geopend, mag dit maximaal 2 jaar lopen.",
